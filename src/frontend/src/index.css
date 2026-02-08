@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    
+    /* Warm education palette - Deep green primary */
+    --background: 0.98 0.01 140;
+    --foreground: 0.20 0.02 140;
+    
+    --card: 1 0 0;
+    --card-foreground: 0.20 0.02 140;
+    
+    --popover: 1 0 0;
+    --popover-foreground: 0.20 0.02 140;
+    
+    /* Deep forest green as primary */
+    --primary: 0.35 0.08 155;
+    --primary-foreground: 0.98 0.01 140;
+    
+    /* Warm sandstone as secondary */
+    --secondary: 0.88 0.04 65;
+    --secondary-foreground: 0.30 0.02 65;
+    
+    --muted: 0.94 0.02 140;
+    --muted-foreground: 0.50 0.02 140;
+    
+    --accent: 0.92 0.03 65;
+    --accent-foreground: 0.30 0.02 65;
+    
+    --destructive: 0.55 0.20 25;
+    --destructive-foreground: 0.98 0.01 140;
+    
+    --border: 0.90 0.02 140;
+    --input: 0.90 0.02 140;
+    --ring: 0.35 0.08 155;
+    
+    --chart-1: 0.60 0.15 155;
+    --chart-2: 0.65 0.12 65;
+    --chart-3: 0.55 0.18 200;
+    --chart-4: 0.70 0.10 40;
+    --chart-5: 0.50 0.20 280;
+  }
+
+  .dark {
+    --background: 0.15 0.02 140;
+    --foreground: 0.95 0.01 140;
+    
+    --card: 0.20 0.02 140;
+    --card-foreground: 0.95 0.01 140;
+    
+    --popover: 0.18 0.02 140;
+    --popover-foreground: 0.95 0.01 140;
+    
+    /* Lighter green for dark mode */
+    --primary: 0.65 0.12 155;
+    --primary-foreground: 0.15 0.02 140;
+    
+    /* Muted sandstone for dark mode */
+    --secondary: 0.35 0.04 65;
+    --secondary-foreground: 0.95 0.01 140;
+    
+    --muted: 0.25 0.02 140;
+    --muted-foreground: 0.65 0.02 140;
+    
+    --accent: 0.30 0.03 65;
+    --accent-foreground: 0.95 0.01 140;
+    
+    --destructive: 0.60 0.22 25;
+    --destructive-foreground: 0.15 0.02 140;
+    
+    --border: 0.30 0.02 140;
+    --input: 0.30 0.02 140;
+    --ring: 0.65 0.12 155;
+    
+    --chart-1: 0.55 0.18 155;
+    --chart-2: 0.60 0.14 65;
+    --chart-3: 0.50 0.20 200;
+    --chart-4: 0.65 0.12 40;
+    --chart-5: 0.45 0.22 280;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Print Styles */
+@media print {
+  /* Hide app chrome and UI elements */
+  header,
+  footer,
+  .app-main,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show print-only content */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Reset page styles for printing */
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Paper content styling for print */
+  .paper-content {
+    background: white !important;
+    color: black !important;
+    padding: 2rem !important;
+    max-width: 100% !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+
+  .paper-content h1 {
+    font-size: 24pt !important;
+    color: black !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .paper-content h2 {
+    font-size: 16pt !important;
+    color: black !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+    page-break-after: avoid;
+  }
+
+  .paper-content h3 {
+    font-size: 14pt !important;
+    color: black !important;
+    page-break-after: avoid;
+  }
+
+  .paper-content p {
+    color: black !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .paper-content strong {
+    font-weight: bold !important;
+    color: black !important;
+  }
+
+  /* Prevent page breaks inside important elements */
+  .paper-content > div {
+    page-break-inside: avoid;
+  }
+
+  /* Ensure borders are visible in print */
+  .paper-content .border-b-2,
+  .paper-content .border-t-2 {
+    border-color: black !important;
+  }
+
+  /* Remove shadows and backgrounds */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Optimize spacing for print */
+  .paper-content .space-y-8 > * + * {
+    margin-top: 1.5rem !important;
+  }
+
+  .paper-content .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+
+  .paper-content .space-y-3 > * + * {
+    margin-top: 0.75rem !important;
+  }
+
+  /* Page margins */
+  @page {
+    margin: 2cm;
+    size: A4;
+  }
+}
+
+/* Hide print-only content on screen */
+.print-only {
+  display: none;
+}

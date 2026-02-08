@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build “PakTest Generator”, a mobile + web app for Pakistan boards (FBISE, Punjab, Sindh, KPK, Balochistan) that generates syllabus-aligned test papers for classes 9–12 with teacher/student/admin roles, bilingual support, paper formatting, downloads, and subscription monetization.",
+  "architectural_notes": [
+    "Target platforms: mobile + web app.",
+    "Suggested stack: Flutter or React Native frontend; Firebase or Node.js backend.",
+    "Core components: syllabus database + question bank, AI question generation model, PDF/document generator."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-authentication-using-internet-identity-and-create-role-based-access-for-three-user-types-teacher-student-and-admin-after-signing-in-require-users-to-choose-or-confirm-their-role-and-store-the-role-in-the-backend-profile-provide-a-profile-screen-where-users-can-optionally-store-contact-info-fields-email-and-phone-as-plain-text-not-used-for-authentication",
+      "title": "Implement authentication using Internet Identity and create role-based access for three user types: Teacher, Student, and Admin. After signing in, require users to choose or confirm their role and store the role in the backend profile. Provide a profile screen where users can optionally store contact info fields (email and phone) as plain text (not used for authentication).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-portal-for-yearly-syllabus-updates-and-management-crud-for-subjects-and-chapters-per-board-and-class-and-ability-to-enable-disable-chapters-for-the-current-year-version-include-basic-usage-monitoring-pages-showing-counts-of-generated-papers-saved-papers-and-practice-attempts-aggregated-totals",
+      "title": "Build an Admin portal for yearly syllabus updates and management: CRUD for subjects and chapters per board and class, and ability to enable/disable chapters for the current year/version. Include basic usage monitoring pages showing counts of generated papers, saved papers, and practice attempts (aggregated totals).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-question-bank-and-paper-generation-engine-non-ai-aligned-with-pakistan-board-style-format-admin-can-manage-questions-tagged-by-board-class-subject-chapter-type-mcq-short-long-numerical-diagram-based-difficulty-easy-medium-board-exam-level-marks-and-bilingual-content-english-urdu-text-fields-generation-must-support-objective-subjective-and-mixed-paper-types-randomized-selection-with-no-repeated-questions-within-the-same-generated-paper-and-board-style-marks-distribution-configuration-per-board-class-subject",
+      "title": "Implement a question bank and paper generation engine (non-AI) aligned with Pakistan board-style format. Admin can manage questions tagged by board, class, subject, chapter, type (MCQ/Short/Long/Numerical/Diagram-based), difficulty (Easy/Medium/Board Exam Level), marks, and bilingual content (English + Urdu text fields). Generation must support Objective, Subjective, and Mixed paper types, randomized selection with no repeated questions within the same generated paper, and board-style marks distribution configuration per board/class/subject.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-teacher-flow-provide-a-teacher-dashboard-to-generate-test-papers-instantly-preview-them-in-a-board-style-layout-and-save-generated-papers-for-reuse-include-a-saved-papers-area-where-teachers-can-view-regenerate-same-settings-but-new-randomized-set-duplicate-and-delete-saved-papers",
+      "title": "Teacher flow: provide a Teacher dashboard to generate test papers instantly, preview them in a board-style layout, and save generated papers for reuse. Include a “Saved Papers” area where teachers can view, regenerate (same settings but new randomized set), duplicate, and delete saved papers.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-student-flow-provide-a-student-dashboard-to-select-class-board-and-subject-then-practice-generated-test-papers-include-a-time-based-test-mode-with-a-configurable-timer-question-navigation-submission-scoring-for-objective-questions-and-a-results-view-that-shows-answers-and-explanations-when-available-in-the-selected-language",
+      "title": "Student flow: provide a Student dashboard to select class, board, and subject, then practice generated test papers. Include a time-based test mode with a configurable timer, question navigation, submission, scoring for objective questions, and a results view that shows answers and explanations (when available) in the selected language.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-bilingual-mode-english-and-urdu-across-the-app-ui-and-within-generated-papers-provide-a-language-toggle-in-the-ui-persist-the-user-s-preference-for-content-display-english-urdu-fields-depending-on-the-selected-language-with-sensible-fallback-if-a-translation-is-missing",
+      "title": "Implement bilingual mode (English and Urdu) across the app UI and within generated papers. Provide a language toggle in the UI; persist the user’s preference. For content, display English/Urdu fields depending on the selected language, with sensible fallback if a translation is missing.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-export-download-of-generated-papers-as-pdf-and-word-compatible-document-from-the-paper-preview-screen-ensure-the-exported-layout-follows-a-board-style-paper-format-with-clear-sections-numbering-marks-per-question-section-and-an-optional-answer-key-export",
+      "title": "Add export/download of generated papers as PDF and Word-compatible document from the paper preview screen. Ensure the exported layout follows a board-style paper format with clear sections, numbering, marks per question/section, and an optional answer key export.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-monetization-gating-support-free-vs-premium-access-free-users-can-generate-basic-papers-with-limited-scope-premium-unlocks-full-syllabus-access-pdf-downloads-and-past-paper-patterns-additionally-support-school-academy-plan-concept-plan-type-stored-on-account-implement-ui-for-plan-status-and-upgrade-prompts-enforce-gating-in-backend-for-protected-actions-features",
+      "title": "Implement monetization gating: support Free vs Premium access. Free users can generate basic papers with limited scope; Premium unlocks full syllabus access, PDF downloads, and past paper patterns; additionally support School/Academy plan concept (plan type stored on account). Implement UI for plan status and upgrade prompts; enforce gating in backend for protected actions/features.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-visual-theme-for-paktest-generator-and-apply-it-consistently-across-the-app-use-a-warm-education-inspired-palette-e-g-deep-green-sandstone-off-white-clear-typography-and-card-based-layouts-optimized-for-mobile-first-use-while-still-working-well-on-desktop-web-do-not-use-blue-purple-as-the-primary-brand-colors",
+      "title": "Create a coherent visual theme for “PakTest Generator” and apply it consistently across the app: use a warm education-inspired palette (e.g., deep green, sandstone, off-white), clear typography, and card-based layouts optimized for mobile-first use while still working well on desktop web. Do not use blue/purple as the primary brand colors.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-generated-brand-assets-logo-and-key-illustrations-to-the-frontend-and-use-them-in-the-ui-auth-landing-header-empty-states-store-these-files-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend-no-backend-image-serving",
+      "title": "Add static generated brand assets (logo and key illustrations) to the frontend and use them in the UI (auth/landing/header/empty states). Store these files under frontend/public/assets/generated and reference them directly from the frontend (no backend image serving).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-placeholder-pdf-download-behavior-on-the-teacher-paper-preview-page-with-a-real-client-side-pdf-export-that-downloads-a-pdf-file-of-the-currently-displayed-paper-content",
+      "title": "Replace the placeholder PDF download behavior on the Teacher Paper Preview page with a real client-side PDF export that downloads a .pdf file of the currently displayed paper content.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-print-action-on-the-teacher-paper-preview-page-that-allows-printing-the-generated-paper-with-a-print-friendly-layout-clean-margins-no-app-navigation-header-footer-in-print-output",
+      "title": "Add a Print action on the Teacher Paper Preview page that allows printing the generated paper with a print-friendly layout (clean margins, no app navigation/header/footer in print output).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-the-paper-preview-page-export-print-readiness-by-ensuring-the-paper-content-area-is-a-single-well-structured-container-that-can-be-reused-consistently-for-on-screen-preview-pdf-export-and-printing",
+      "title": "Improve the Paper Preview page export/print readiness by ensuring the paper content area is a single well-structured container that can be reused consistently for on-screen preview, PDF export, and printing.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Support classes 9–12 with board-specific latest syllabus for FBISE, Punjab, Sindh, KPK, and Balochistan",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Teacher flow: signup/login (email/phone), select class/board/subject/chapters/paper type, generate paper, save for reuse",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Student flow: select class/board/subject, practice generated papers with time-based test mode, view answers & explanations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Admin portal: yearly syllabus updates, manage subjects/chapters, control question difficulty, monitor app usage",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Question/paper generation: objective/subjective/mixed with difficulty levels, randomized questions (no repetition), answer key generation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Pakistan board-style paper format: MCQs, short/long questions, numericals, diagram-based questions, marks distribution, board-style layout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Export and storage: download generated papers as PDF/Word and save papers for reuse",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Bilingual Urdu + English mode across app and generated papers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Subject support: Mathematics, Physics, Chemistry, Biology, English, Urdu, Islamiat, Pakistan Studies, Computer Science",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Monetization: free basic papers plus premium subscription (full syllabus, PDF downloads, past paper patterns) and school/academy plans",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Create the core syllabus data model covering boards (FBISE, Punjab Board, Sindh Board, KPK Board, Balochistan Board), classes (9–12), subjects (Mathematics, Physics, Chemistry, Biology, English, Urdu, Islamiat, Pakistan Studies, Computer Science), and chapters. Provide backend APIs to list boards, classes, subjects, and chapters (by board+class+subject).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add printing support for generated test papers (print-ready layout / direct print from PDF or preview screen)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "PakTest Generator",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

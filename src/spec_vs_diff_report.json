@@ -1,0 +1,48 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T08:52:10.457Z",
+  "summary": "Print functionality and print CSS were added, and the preview content was refactored into a reusable PaperContent component. However, the “Download PDF” action still relies on opening the browser print dialog (with a toast instructing “Save as PDF”) rather than generating/downloading an actual .pdf file, and export/print do not clearly reuse the exact same rendered container without duplication.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Replace the placeholder PDF download behavior with a real client-side PDF export that downloads a .pdf file of the currently displayed paper content.",
+      "reason": "The implemented PDF export opens the browser print dialog (and instructs the user to \"Save as PDF\") rather than generating and downloading a .pdf file programmatically. The export helper ignores the provided element and does not create a PDF blob/file download.",
+      "evidence": [
+        "frontend/src/utils/paperPdfExport.ts",
+        "frontend/src/pages/teacher/PaperPreviewPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Ensure the paper content area is a single well-structured container reused consistently for on-screen preview, PDF export, and printing (no duplicated divergent markup).",
+      "reason": "Printing uses a separate \"print-only\" render of <PaperContent> while PDF export uses a ref to a different on-screen instance, meaning export/print are not using the same single structured container and could diverge.",
+      "evidence": [
+        "frontend/src/pages/teacher/PaperPreviewPage.tsx",
+        "frontend/src/index.css"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added TypeScript declaration files for html2canvas and jsPDF even though the implementation uses native window.print and does not use these libraries in the shown diff.",
+      "reason": "Not requested by any requirement; REQ-12/13/14 only ask for real PDF download, print action, and reusable container. The diff does not show html2canvas/jsPDF usage tied to requirements.",
+      "evidence": [
+        "frontend/src/types/html2canvas.d.ts",
+        "frontend/src/types/jspdf.d.ts"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/components/teacher/PaperContent.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/teacher/PaperPreviewPage.tsx",
+    "frontend/src/types/html2canvas.d.ts",
+    "frontend/src/types/jspdf.d.ts",
+    "frontend/src/utils/paperPdfExport.ts",
+    "project_state.json"
+  ]
+}

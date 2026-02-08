@@ -1,0 +1,67 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-replace-the-placeholder-pdf-download-behavior-on-the-teacher-paper-preview-page-with-a-real-client-side-pdf-export-that-downloads-a-pdf-file-of-the-currently-displayed-paper-content",
+      "featureTitle": "Replace the placeholder PDF download behavior on the Teacher Paper Preview page with a real client-side PDF export that downloads a .pdf file of the currently displayed paper content.",
+      "files": [
+        "frontend/src/pages/teacher/PaperPreviewPage.tsx",
+        "frontend/src/utils/paperPdfExport.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-print-action-on-the-teacher-paper-preview-page-that-allows-printing-the-generated-paper-with-a-print-friendly-layout-clean-margins-no-app-navigation-header-footer-in-print-output",
+      "featureTitle": "Add a Print action on the Teacher Paper Preview page that allows printing the generated paper with a print-friendly layout (clean margins, no app navigation/header/footer in print output).",
+      "files": [
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/teacher/PaperPreviewPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-improve-the-paper-preview-page-export-print-readiness-by-ensuring-the-paper-content-area-is-a-single-well-structured-container-that-can-be-reused-consistently-for-on-screen-preview-pdf-export-and-printing",
+      "featureTitle": "Improve the Paper Preview page export/print readiness by ensuring the paper content area is a single well-structured container that can be reused consistently for on-screen preview, PDF export, and printing.",
+      "files": [
+        "frontend/src/components/teacher/PaperContent.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/teacher/PaperPreviewPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

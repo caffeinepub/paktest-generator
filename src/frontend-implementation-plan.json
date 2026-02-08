@@ -1,0 +1,80 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Real PDF download and printing for Teacher Paper Preview",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Implement real PDF download on Teacher Paper Preview using client-side export of the currently displayed paper content while preserving existing LockedFeature gating.",
+      "acceptanceCriteria": [
+        "On /teacher/preview/$paperId, clicking “Download PDF” downloads a PDF file (not a toast-only placeholder).",
+        "If the user does not have access (per existing LockedFeature gating), the PDF button remains locked and does not download a file.",
+        "The exported PDF includes the same paper header and sections shown in the preview (title, time allowed, total marks, section headings, questions)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/paperPdfExport.ts",
+          "operation": "create",
+          "description": "Add a reusable client-side PDF export utility that takes the rendered paper container element and triggers a .pdf download of the content. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/teacher/PaperPreviewPage.tsx",
+          "operation": "modify",
+          "description": "Replace the placeholder Download PDF toast with a real export action wired to the paper content container ref (using the new PDF export utility), keeping the Download PDF button wrapped in the existing LockedFeature so locked users cannot download."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add a Print action on Teacher Paper Preview that opens the browser print dialog and prints only the paper content with print-friendly styling.",
+      "acceptanceCriteria": [
+        "A “Print” button is available on /teacher/preview/$paperId.",
+        "Clicking “Print” opens the browser print dialog and prints only the paper content (not the surrounding app chrome).",
+        "Printed output uses a print-friendly style (legible font sizes, proper spacing, black text on white background)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/teacher/PaperPreviewPage.tsx",
+          "operation": "modify",
+          "description": "Add a “Print” button and handler that prints the same paper container used for preview/export (e.g., by applying print-only CSS rules and invoking the browser print dialog)."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Add stable class hooks/structure so global print styles can reliably exclude app chrome (header/footer) from print output while preserving normal on-screen layout."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add @media print rules to hide app chrome and enforce print-friendly paper styling (white background, black text, clean margins, readable typography, sensible page breaks where possible)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Refactor Paper Preview content into a single structured container reused consistently for on-screen preview, PDF export, and printing with responsive formatting and English export/print text.",
+      "acceptanceCriteria": [
+        "The preview content used for PDF export and Print is the same structured content shown on-screen (no duplicated divergent markup that would cause mismatches).",
+        "The preview remains readable and properly formatted on mobile and desktop before exporting/printing.",
+        "User-facing text related to export/print is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/teacher/PaperContent.tsx",
+          "operation": "create",
+          "description": "Create a dedicated PaperContent component that renders the paper header and sections as a single well-structured container that can be referenced for screen preview, PDF export, and printing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/teacher/PaperPreviewPage.tsx",
+          "operation": "modify",
+          "description": "Use the new PaperContent component to render the preview (and export/print target) so there is one shared markup source; ensure all export/print labels and messages are in English."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Align responsive and print styles to the shared paper container/classes (including mobile readability and print layout rules) to prevent mismatches between on-screen preview, PDF export capture, and printed output."
+        }
+      ]
+    }
+  ]
+}

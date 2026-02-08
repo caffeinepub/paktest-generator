@@ -1,0 +1,73 @@
+{
+  "kind": "build_request",
+  "title": "Enable real PDF download and printing for generated test papers",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Replace the placeholder PDF download behavior on the Teacher Paper Preview page with a real client-side PDF export that downloads a .pdf file of the currently displayed paper content.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Eidt more and add tast make for pdf and print them"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On /teacher/preview/$paperId, clicking “Download PDF” downloads a PDF file (not a toast-only placeholder).",
+        "If the user does not have access (per existing LockedFeature gating), the PDF button remains locked and does not download a file.",
+        "The exported PDF includes the same paper header and sections shown in the preview (title, time allowed, total marks, section headings, questions)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add a Print action on the Teacher Paper Preview page that allows printing the generated paper with a print-friendly layout (clean margins, no app navigation/header/footer in print output).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Eidt more and add tast make for pdf and print them"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A “Print” button is available on /teacher/preview/$paperId.",
+        "Clicking “Print” opens the browser print dialog and prints only the paper content (not the surrounding app chrome).",
+        "Printed output uses a print-friendly style (legible font sizes, proper spacing, black text on white background)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Improve the Paper Preview page export/print readiness by ensuring the paper content area is a single well-structured container that can be reused consistently for on-screen preview, PDF export, and printing.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Eidt more and add tast make for pdf and print them"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The preview content used for PDF export and Print is the same structured content shown on-screen (no duplicated divergent markup that would cause mismatches).",
+        "The preview remains readable and properly formatted on mobile and desktop before exporting/printing.",
+        "User-facing text related to export/print is in English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui or any other paths listed in frontend.immutablePaths.",
+    "Keep the backend as a single Motoko actor (no additional backend services)."
+  ],
+  "nonGoals": [
+    "Implementing new authentication methods (email/phone login) beyond Internet Identity.",
+    "Adding new monetization/plan types or changing existing plan gating logic beyond ensuring PDF remains correctly gated."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

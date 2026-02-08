@@ -1,2 +1,3 @@
-# paktest-generator
-Exported from Caffeine project: PakTest Generator
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
